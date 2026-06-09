@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DERRY CHRONICLES - デリー市の失踪事件アーカイブ</title>
+    <meta name="description" content="メイン州デリー市で繰り返される謎の失踪事件を記録するアーカイブサイト">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="pre-init">
+
+    <!-- ================================================== -->
+    <!--  AUDIO PERMISSION GATE                             -->
+    <!-- ================================================== -->
+    <div id="audio-gate" class="audio-gate">
+        <div class="gate-inner">
+            <div class="gate-logo">
+                <svg viewBox="0 0 60 60" width="60" height="60">
+                    <circle cx="30" cy="30" r="28" fill="none" stroke="#8B0000" stroke-width="1.5"/>
+                    <text x="30" y="38" text-anchor="middle" fill="#8B0000" font-size="28" font-family="Georgia">✦</text>
+                </svg>
+            </div>
+            <p class="gate-site-name">DERRY CHRONICLES</p>
+            <h2 class="gate-title">このサイトは音声効果を使用します</h2>
+            <p class="gate-body">🎧 ヘッドフォン推奨 — メイン州デリー市の失踪事件に関する<br>未公開ドキュメントを閲覧するには同意が必要です。</p>
+            <button id="gate-enter-btn" class="btn-primary">アーカイブに入る</button>
+            <p class="gate-disclaimer">※ 18歳未満の閲覧は推奨しません</p>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <!--  FLASHLIGHT OVERLAY (tracks mouse)                 -->
+    <!-- ================================================== -->
+    <div id="flashlight"></div>
+
+    <!-- ================================================== -->
+    <!--  JUMPSCARE OVERLAY - PENNYWISE SVG                 -->
+    <!-- ================================================== -->
+    <div id="scare-overlay" class="hidden">
+        <!-- Pennywise Face SVG -->
+        <svg id="pennywise-svg" class="pennywise-face" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+            <!-- Black BG -->
+            <rect width="400" height="500" fill="#000"/>
+
+            <!-- Costume collar / ruffles -->
+            <ellipse cx="200" cy="490" rx="180" ry="80" fill="#E8E0D0"/>
+            <path d="M40,440 Q80,400 120,440 Q160,480 200,440 Q240,400 280,440 Q320,480 360,440 Q390,420 400,450 L400,500 L0,500 Z" fill="#D4C9B4" stroke="#B8A890" stroke-width="1"/>
+            <!-- Ruff detail lines -->
+            <path d="M70,445 Q90,425 110,445" fill="none" stroke="#C4B59A" stroke-width="1.5"/>
+            <path d="M150,435 Q170,415 190,435" fill="none" stroke="#C4B59A" stroke-width="1.5"/>
+            <path d="M230,435 Q250,415 270,435" fill="none" stroke="#C4B59A" stroke-width="1.5"/>
+            <path d="M310,445 Q330,425 350,445" fill="none" stroke="#C4B59A" stroke-width="1.5"/>
+
+            <!-- Neck + white face base -->
+            <rect x="160" y="340" width="80" height="80" fill="#F5F0E8"/>
+            <ellipse cx="200" cy="310" rx="130" ry="145" fill="#F5F0E8"/>
+
+            <!-- Red hair puffs on sides -->
+            <ellipse cx="60" cy="200" rx="62" ry="70" fill="#CC2200"/>
+            <ellipse cx="340" cy="200" rx="62" ry="70" fill="#CC2200"/>
+            <!-- Hair texture -->
+            <path d="M20,160 Q50,130 80,160 Q60,200 30,220" fill="none" stroke="#AA1100" stroke-width="3" stroke-linecap="round"/>
+            <path d="M30,220 Q15,260 40,290" fill="none" stroke="#AA1100" stroke-width="3" stroke-linecap="round"/>
+            <path d="M380,160 Q350,130 320,160 Q340,200 370,220" fill="none" stroke="#AA1100" stroke-width="3" stroke-linecap="round"/>
+            <path d="M370,220 Q385,260 360,290" fill="none" stroke="#AA1100" stroke-width="3" stroke-linecap="round"/>
+            <!-- Bald top with sparse red strands -->
+            <ellipse cx="200" cy="165" rx="120" ry="60" fill="#F5F0E8"/>
+            <path d="M155,115 Q165,100 175,115" fill="none" stroke="#CC2200" stroke-width="2"/>
+            <path d="M195,108 Q200,90 205,108" fill="none" stroke="#CC2200" stroke-width="2"/>
+            <path d="M225,115 Q235,100 245,115" fill="none" stroke="#CC2200" stroke-width="2"/>
+
+            <!-- Face makeup: red circle on forehead -->
+            <circle cx="200" cy="195" r="18" fill="#CC0000" opacity="0.85"/>
+            <!-- Red cheek circles -->
+            <circle cx="120" cy="290" r="28" fill="#CC0000" opacity="0.6"/>
+            <circle cx="280" cy="290" r="28" fill="#CC0000" opacity="0.6"/>
+
+            <!-- Sinister brow lines -->
+            <path d="M130,235 Q150,218 175,228" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round"/>
+            <path d="M225,228 Q250,218 270,235" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round"/>
+
+            <!-- Eyes: glowing yellow irises -->
+            <ellipse cx="155" cy="260" rx="24" ry="26" fill="#fff"/>
+            <ellipse cx="245" cy="260" rx="24" ry="26" fill="#fff"/>
+            <!-- Yellow irises -->
+            <ellipse cx="155" cy="262" rx="16" ry="18" fill="#F5C100" class="glow-eye"/>
+            <ellipse cx="245" cy="262" rx="16" ry="18" fill="#F5C100" class="glow-eye"/>
+            <!-- Slit pupils -->
+            <ellipse cx="155" cy="262" rx="5" ry="14" fill="#111"/>
+            <ellipse cx="245" cy="262" rx="5" ry="14" fill="#111"/>
+            <!-- Eye glow outer ring -->
+            <ellipse cx="155" cy="262" rx="16" ry="18" fill="none" stroke="#FF8800" stroke-width="2" opacity="0.7" class="glow-eye"/>
+            <ellipse cx="245" cy="262" rx="16" ry="18" fill="none" stroke="#FF8800" stroke-width="2" opacity="0.7" class="glow-eye"/>
+
+            <!-- Nose: large red triangle -->
+            <ellipse cx="200" cy="300" rx="18" ry="16" fill="#CC0000"/>
+
+            <!-- Mouth: huge wide grin -->
+            <path d="M100,340 Q150,400 200,408 Q250,400 300,340" fill="#CC0000"/>
+            <!-- Teeth top row -->
+            <path d="M100,340 Q200,355 300,340" fill="#F5F0E8"/>
+            <line x1="126" y1="343" x2="122" y2="365" stroke="#F5F0E8" stroke-width="8" stroke-linecap="round"/>
+            <line x1="153" y1="349" x2="151" y2="372" stroke="#F5F0E8" stroke-width="8" stroke-linecap="round"/>
+            <line x1="180" y1="353" x2="178" y2="374" stroke="#F5F0E8" stroke-width="8" stroke-linecap="round"/>
+            <line x1="207" y1="354" x2="207" y2="375" stroke="#F5F0E8" stroke-width="8" stroke-linecap="round"/>
+            <line x1="234" y1="352" x2="235" y2="374" stroke="#F5F0E8" stroke-width="8" stroke-linecap="round"/>
+            <line x1="261" y1="348" x2="264" y2="371" stroke="#F5F0E8" stroke-width="8" stroke-linecap="round"/>
+            <line x1="285" y1="342" x2="290" y2="364" stroke="#F5F0E8" stroke-width="8" stroke-linecap="round"/>
+            <!-- Dark mouth interior -->
+            <path d="M110,348 Q150,395 200,403 Q250,395 290,348 Q200,360 110,348" fill="#1a0000"/>
+
+            <!-- Blood drips from mouth -->
+            <path d="M140,365 Q138,380 142,395 Q144,405 141,415" fill="none" stroke="#8B0000" stroke-width="3" stroke-linecap="round"/>
+            <path d="M175,375 Q173,390 177,405" fill="none" stroke="#8B0000" stroke-width="3" stroke-linecap="round"/>
+            <path d="M225,376 Q224,391 227,406" fill="none" stroke="#8B0000" stroke-width="3" stroke-linecap="round"/>
+            <path d="M260,368 Q259,383 262,398 Q264,410 261,420" fill="none" stroke="#8B0000" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- "YOU'LL FLOAT TOO" text -->
+            <text x="200" y="80" text-anchor="middle" fill="#CC0000" font-size="22" font-family="Georgia" font-style="italic" opacity="0.9">YOU'LL FLOAT TOO</text>
+            <text x="200" y="110" text-anchor="middle" fill="#880000" font-size="13" font-family="Georgia" letter-spacing="4">— DERRY, MAINE —</text>
+        </svg>
+        <div class="scare-scream-text">彼は排水溝の中にいる。</div>
+    </div>
+
+    <!-- ================================================== -->
+    <!--  MAIN WEBSITE                                      -->
+    <!-- ================================================== -->
+    <div id="main-site" class="hidden">
+
+        <!-- ---- SITE HEADER / NAV ---- -->
+        <header class="site-header" id="site-header">
+            <div class="header-inner">
+                <div class="header-brand">
+                    <a href="#" class="brand-logo" id="brand-logo-link">
+                        <svg viewBox="0 0 32 32" width="32" height="32" class="brand-icon">
+                            <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                            <text x="16" y="22" text-anchor="middle" fill="currentColor" font-size="16" font-family="Georgia">✦</text>
+                        </svg>
+                        <span class="brand-name">DERRY CHRONICLES</span>
+                    </a>
+                    <span class="brand-tagline">失踪事件アーカイブ — 1958年〜現在</span>
+                </div>
+                <nav class="site-nav" id="site-nav">
+                    <a href="#section-home" class="nav-link active" data-section="home">ホーム</a>
+                    <a href="#section-cases" class="nav-link" data-section="cases">事件記録</a>
+                    <a href="#section-evidence" class="nav-link" data-section="evidence">証拠資料</a>
+                    <a href="#section-survivors" class="nav-link" data-section="survivors">生存者の証言</a>
+                    <a href="#section-about" class="nav-link" data-section="about">このサイトについて</a>
+                </nav>
+                <div class="header-actions">
+                    <div class="live-badge" id="live-badge">
+                        <span class="live-dot"></span>
+                        <span>LIVE 更新中</span>
+                    </div>
+                    <button class="hamburger-btn" id="hamburger-btn" aria-label="メニュー">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+            <div class="ticker-wrap">
+                <div class="ticker-track" id="ticker-track">
+                    <span>⚠ 緊急速報: デリー市内で新たな失踪事件発生 — 被害者:ジョニー・アレン(11歳)</span>
+                    <span>🔴 デリー警察、捜索を打ち切り発表 — 住民に衝撃</span>
+                    <span>⚠ 地下排水路で子供の靴が複数発見 — 詳細不明</span>
+                    <span>🔴 1985年の失踪事件と同一手口の可能性 — 専門家が指摘</span>
+                    <span>⚠ 目撃情報: 白塗りのピエロを見たという証言が増加中</span>
+                    <span>🔴 Neibolt Street 29番地で不審な動き — 隣人が通報</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ---- MOBILE NAV DRAWER ---- -->
+        <div class="mobile-nav" id="mobile-nav">
+            <a href="#section-home" class="mobile-nav-link">ホーム</a>
+            <a href="#section-cases" class="mobile-nav-link">事件記録</a>
+            <a href="#section-evidence" class="mobile-nav-link">証拠資料</a>
+            <a href="#section-survivors" class="mobile-nav-link">生存者の証言</a>
+            <a href="#section-about" class="mobile-nav-link">このサイトについて</a>
+        </div>
+
+        <!-- ================================================ -->
+        <!--  SECTION: HOME                                   -->
+        <!-- ================================================ -->
+        <section id="section-home" class="page-section active">
+            <!-- HERO -->
+            <div class="hero-banner">
+                <div class="hero-text-col">
+                    <span class="hero-category-badge">BREAKING</span>
+                    <h1 class="hero-headline">彼は27年ごとに戻ってくる</h1>
+                    <p class="hero-sub">メイン州デリー市。人口18,000人の小さな町は、なぜアメリカで最も高い失踪率を記録し続けるのか。60年以上にわたって積み重ねられた証拠と証言が、ある一つの恐るべき答えを示している。</p>
+                    <div class="hero-meta">
+                        <span class="meta-date" id="current-date-label">更新日: ----</span>
+                        <span class="meta-sep">·</span>
+                        <span class="meta-read">読了時間: 7分</span>
+                        <span class="meta-sep">·</span>
+                        <span class="meta-author">調査: R.デンブロー</span>
+                    </div>
+                    <button class="btn-primary" id="read-hero-btn">全文を読む</button>
+                </div>
+                <div class="hero-image-col">
+                    <!-- Creepy sewer grate SVG illustration -->
+                    <div class="hero-illustration" id="hero-illustration">
+                        <svg viewBox="0 0 400 320" class="sewer-svg">
+                            <!-- Dark background -->
+                            <rect width="400" height="320" fill="#0a0806"/>
+                            <!-- Street / ground -->
+                            <rect x="0" y="200" width="400" height="120" fill="#1a1814"/>
+                            <rect x="0" y="195" width="400" height="10" fill="#222018"/>
+                            <!-- Cobblestone texture lines -->
+                            <line x1="0" y1="230" x2="400" y2="230" stroke="#181614" stroke-width="1.5"/>
+                            <line x1="0" y1="260" x2="400" y2="260" stroke="#181614" stroke-width="1.5"/>
+                            <line x1="50" y1="200" x2="50" y2="320" stroke="#181614" stroke-width="1"/>
+                            <line x1="120" y1="200" x2="120" y2="320" stroke="#181614" stroke-width="1"/>
+                            <line x1="200" y1="200" x2="200" y2="320" stroke="#181614" stroke-width="1"/>
+                            <line x1="280" y1="200" x2="280" y2="320" stroke="#181614" stroke-width="1"/>
+                            <line x1="350" y1="200" x2="350" y2="320" stroke="#181614" stroke-width="1"/>
+
+                            <!-- Storm drain grate -->
+                            <rect x="130" y="190" width="140" height="30" rx="2" fill="#0d0d0d" stroke="#333" stroke-width="2"/>
+                            <line x1="145" y1="192" x2="145" y2="218" stroke="#222" stroke-width="3"/>
+                            <line x1="162" y1="192" x2="162" y2="218" stroke="#222" stroke-width="3"/>
+                            <line x1="179" y1="192" x2="179" y2="218" stroke="#222" stroke-width="3"/>
+                            <line x1="196" y1="192" x2="196" y2="218" stroke="#222" stroke-width="3"/>
+                            <line x1="213" y1="192" x2="213" y2="218" stroke="#222" stroke-width="3"/>
+                            <line x1="230" y1="192" x2="230" y2="218" stroke="#222" stroke-width="3"/>
+                            <line x1="247" y1="192" x2="247" y2="218" stroke="#222" stroke-width="3"/>
+                            <line x1="264" y1="192" x2="264" y2="218" stroke="#222" stroke-width="3"/>
+                            <!-- Horizontal bars -->
+                            <line x1="130" y1="198" x2="270" y2="198" stroke="#222" stroke-width="2"/>
+                            <line x1="130" y1="205" x2="270" y2="205" stroke="#222" stroke-width="2"/>
+                            <line x1="130" y1="212" x2="270" y2="212" stroke="#222" stroke-width="2"/>
+
+                            <!-- Darkness below drain with faint glow -->
+                            <ellipse cx="200" cy="220" rx="65" ry="20" fill="#050302"/>
+                            <ellipse cx="200" cy="230" rx="50" ry="25" fill="#000"/>
+                            <!-- Faint orange glow from below -->
+                            <ellipse cx="200" cy="235" rx="30" ry="12" fill="#FF8800" opacity="0.08" class="glow-pulse"/>
+
+                            <!-- Balloon string going into drain -->
+                            <line x1="200" y1="185" x2="200" y2="100" stroke="#CC0000" stroke-width="1.5" stroke-dasharray="4,2" opacity="0.7"/>
+                            <!-- Red balloon -->
+                            <ellipse cx="200" cy="80" rx="30" ry="38" fill="#CC0000" class="balloon-float"/>
+                            <ellipse cx="192" cy="68" rx="8" ry="10" fill="#FF2222" opacity="0.4" class="balloon-float"/>
+                            <!-- Balloon knot -->
+                            <path d="M197,118 Q200,125 203,118" fill="#880000"/>
+
+                            <!-- Fog / mist from drain -->
+                            <ellipse cx="200" cy="215" rx="70" ry="8" fill="#1a1410" opacity="0.7"/>
+                            <ellipse cx="185" cy="210" rx="20" ry="5" fill="#1a1410" opacity="0.5"/>
+                            <ellipse cx="215" cy="210" rx="20" ry="5" fill="#1a1410" opacity="0.5"/>
+
+                            <!-- Pennywise eyes visible in drain darkness -->
+                            <ellipse cx="186" cy="226" rx="6" ry="7" fill="#F5C100" opacity="0" class="penny-eye-left"/>
+                            <ellipse cx="214" cy="226" rx="6" ry="7" fill="#F5C100" opacity="0" class="penny-eye-right"/>
+                            <ellipse cx="186" cy="227" rx="2" ry="5" fill="#111" opacity="0" class="penny-pupil-l"/>
+                            <ellipse cx="214" cy="227" rx="2" ry="5" fill="#111" opacity="0" class="penny-pupil-r"/>
+
+                            <!-- Atmospheric fog layers top -->
+                            <rect x="0" y="0" width="400" height="100" fill="url(#topFog)"/>
+                            <defs>
+                                <linearGradient id="topFog" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#0a0806" stop-opacity="1"/>
+                                    <stop offset="100%" stop-color="#0a0806" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <p class="hero-img-caption">1988年10月、デリー市ウィッチャム通りで発見されたジョニー・グレイの自転車。本人は現在も行方不明。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ARTICLE GRID -->
+            <div class="content-container">
+
+                <!-- Section label -->
+                <div class="section-label-row">
+                    <span class="section-label">最新の事件記録</span>
+                    <a href="#section-cases" class="label-link">すべて見る →</a>
+                </div>
+
+                <div class="article-grid">
+                    <!-- Card 1 -->
+                    <article class="article-card card-featured" id="card-1" data-scary="true">
+                        <div class="card-img-wrap">
+                            <svg viewBox="0 0 400 220" class="card-svg">
+                                <rect width="400" height="220" fill="#0d0a08"/>
+                                <!-- Dark alley scene -->
+                                <rect x="0" y="130" width="400" height="90" fill="#111"/>
+                                <rect x="140" y="0" width="120" height="220" fill="#0a0806"/>
+                                <!-- Buildings -->
+                                <rect x="0" y="30" width="130" height="200" fill="#111010"/>
+                                <rect x="270" y="50" width="130" height="180" fill="#111010"/>
+                                <!-- Windows with dim light -->
+                                <rect x="20" y="50" width="20" height="25" fill="#1a1200" rx="1"/>
+                                <rect x="55" y="50" width="20" height="25" fill="#2a1e00" rx="1"/>
+                                <rect x="90" y="70" width="20" height="25" fill="#000" rx="1"/>
+                                <rect x="20" y="90" width="20" height="25" fill="#000" rx="1"/>
+                                <rect x="55" y="100" width="20" height="25" fill="#1a1200" rx="1"/>
+                                <rect x="290" y="70" width="20" height="25" fill="#2a1e00" rx="1"/>
+                                <rect x="325" y="55" width="20" height="25" fill="#1a1200" rx="1"/>
+                                <rect x="360" y="80" width="20" height="25" fill="#000" rx="1"/>
+                                <!-- Distant street lamp glow -->
+                                <circle cx="200" cy="0" r="60" fill="#CC6600" opacity="0.06"/>
+                                <line x1="200" y1="0" x2="200" y2="140" stroke="#CC6600" stroke-width="1" opacity="0.2"/>
+                                <!-- Pavement -->
+                                <rect x="140" y="130" width="120" height="90" fill="#121010"/>
+                                <!-- Silhouette of a small child -->
+                                <rect x="192" y="100" width="16" height="30" fill="#050505"/>
+                                <circle cx="200" cy="95" r="7" fill="#050505"/>
+                                <!-- Balloon string from child -->
+                                <line x1="200" y1="93" x2="200" y2="40" stroke="#660000" stroke-width="1" opacity="0.5"/>
+                                <ellipse cx="200" cy="32" rx="12" ry="15" fill="#880000" opacity="0.6"/>
+                            </svg>
+                            <span class="card-category-badge">事件報告</span>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">1988年: 深夜の路地で目撃された「ピエロ」— 3人の子供が語る共通の証言</h2>
+                            <p class="card-excerpt">ウィッチャム通り付近で独立して発生した3件の目撃証言。いずれも「白い顔、赤い髪、黄色い目」という特徴が一致している。警察は調査を打ち切ったが...</p>
+                            <div class="card-footer-meta">
+                                <span class="card-date">1988年10月23日</span>
+                                <button class="card-read-btn" data-card="1">記事を読む</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="article-card" id="card-2">
+                        <div class="card-img-wrap">
+                            <svg viewBox="0 0 400 220" class="card-svg">
+                                <rect width="400" height="220" fill="#0a0a10"/>
+                                <!-- Sewer pipe -->
+                                <ellipse cx="200" cy="160" rx="150" ry="80" fill="#0d0d15"/>
+                                <ellipse cx="200" cy="140" rx="120" ry="60" fill="#08080e"/>
+                                <!-- Water reflection -->
+                                <ellipse cx="200" cy="190" rx="130" ry="20" fill="#10101a" opacity="0.6"/>
+                                <!-- Grunge walls -->
+                                <rect x="50" y="0" width="15" height="220" fill="#0e0e14" opacity="0.8"/>
+                                <rect x="335" y="0" width="15" height="220" fill="#0e0e14" opacity="0.8"/>
+                                <!-- Dripping water -->
+                                <line x1="100" y1="0" x2="100" y2="80" stroke="#1a1a2a" stroke-width="2"/>
+                                <circle cx="100" cy="85" r="4" fill="#1a1a2a"/>
+                                <line x1="200" y1="0" x2="200" y2="100" stroke="#1a1a2a" stroke-width="2"/>
+                                <line x1="310" y1="0" x2="310" y2="60" stroke="#1a1a2a" stroke-width="2"/>
+                                <!-- Scratched letters on wall -->
+                                <text x="200" y="50" text-anchor="middle" fill="#2a1a1a" font-size="14" font-family="Georgia" font-style="italic">THEY ALL FLOAT</text>
+                                <!-- Grate light from top -->
+                                <ellipse cx="200" cy="30" rx="30" ry="10" fill="#AA5500" opacity="0.07"/>
+                            </svg>
+                            <span class="card-category-badge cat-investigation">下水道調査</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">デリー市下水道システムの「禁断区画」: 市当局が公開を拒否する地図</h3>
+                            <p class="card-excerpt">フリーダム・オブ・インフォメーション・アクトに基づく情報公開請求を行ったところ、市当局は地下施設の一部地図を「安全上の理由」として提供を拒否した。</p>
+                            <div class="card-footer-meta">
+                                <span class="card-date">2024年3月15日</span>
+                                <button class="card-read-btn" data-card="2">記事を読む</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="article-card" id="card-3">
+                        <div class="card-img-wrap">
+                            <svg viewBox="0 0 400 220" class="card-svg">
+                                <rect width="400" height="220" fill="#0a0806"/>
+                                <!-- Old house facade -->
+                                <rect x="80" y="40" width="240" height="180" fill="#0e0c09"/>
+                                <!-- Roof -->
+                                <polygon points="60,40 200,0 340,40" fill="#0c0a07" stroke="#1a1814" stroke-width="1"/>
+                                <!-- Windows boarded up -->
+                                <rect x="100" y="70" width="60" height="50" fill="#080806"/>
+                                <line x1="100" y1="70" x2="160" y2="120" stroke="#141210" stroke-width="3"/>
+                                <line x1="160" y1="70" x2="100" y2="120" stroke="#141210" stroke-width="3"/>
+                                <rect x="240" y="70" width="60" height="50" fill="#080806"/>
+                                <line x1="240" y1="70" x2="300" y2="120" stroke="#141210" stroke-width="3"/>
+                                <line x1="300" y1="70" x2="240" y2="120" stroke="#141210" stroke-width="3"/>
+                                <!-- Door -->
+                                <rect x="170" y="140" width="60" height="80" fill="#070605"/>
+                                <circle cx="222" cy="180" r="4" fill="#1a1410"/>
+                                <!-- House number -->
+                                <text x="200" y="135" text-anchor="middle" fill="#2a1a10" font-size="13" font-family="Georgia">29</text>
+                                <!-- Attic window with faint light -->
+                                <rect x="180" y="15" width="40" height="30" fill="#100a04"/>
+                                <rect x="182" y="17" width="36" height="26" fill="#1a0d04" opacity="0.6"/>
+                                <!-- shadow figure in attic window -->
+                                <ellipse cx="200" cy="25" rx="10" ry="12" fill="#050302" opacity="0.8"/>
+                            </svg>
+                            <span class="card-category-badge cat-location">現場調査</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Neibolt Street 29番地: 70年間誰も住んでいない「呪われた廃屋」の真実</h3>
+                            <p class="card-excerpt">1958年以来、この物件の近くで失踪した子供は確認されているだけで23人。不動産記録によれば、所有者は「不明」のまま固定資産税が自動的に支払われ続けている。</p>
+                            <div class="card-footer-meta">
+                                <span class="card-date">2024年8月02日</span>
+                                <button class="card-read-btn" data-card="3">記事を読む</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 4 -->
+                    <article class="article-card" id="card-4">
+                        <div class="card-img-wrap">
+                            <svg viewBox="0 0 400 220" class="card-svg">
+                                <rect width="400" height="220" fill="#050508"/>
+                                <!-- Old newspaper texture -->
+                                <rect x="20" y="15" width="360" height="190" fill="#0d0c0a" rx="2"/>
+                                <!-- Headline lines simulated -->
+                                <rect x="35" y="25" width="330" height="3" fill="#1a1814" rx="1"/>
+                                <rect x="35" y="33" width="280" height="2" fill="#141210" rx="1"/>
+                                <rect x="35" y="40" width="300" height="2" fill="#141210" rx="1"/>
+                                <rect x="35" y="55" width="180" height="8" fill="#1a1814" rx="1"/>
+                                <!-- Body text lines -->
+                                <rect x="35" y="70" width="150" height="2" fill="#111" rx="1"/>
+                                <rect x="35" y="77" width="145" height="2" fill="#111" rx="1"/>
+                                <rect x="35" y="84" width="150" height="2" fill="#111" rx="1"/>
+                                <rect x="35" y="91" width="130" height="2" fill="#111" rx="1"/>
+                                <rect x="35" y="98" width="148" height="2" fill="#111" rx="1"/>
+                                <rect x="35" y="105" width="138" height="2" fill="#111" rx="1"/>
+                                <!-- Photo placeholder right side -->
+                                <rect x="200" y="65" width="155" height="100" fill="#0a0906" stroke="#1a1814" stroke-width="1"/>
+                                <!-- Child silhouette in photo -->
+                                <rect x="268" y="110" width="12" height="24" fill="#0d0c0a"/>
+                                <circle cx="274" cy="106" r="6" fill="#0d0c0a"/>
+                                <!-- Stamp: MISSING -->
+                                <rect x="200" y="170" width="80" height="24" fill="none" stroke="#5a0000" stroke-width="2" rx="1"/>
+                                <text x="240" y="186" text-anchor="middle" fill="#5a0000" font-size="12" font-family="Georgia" font-weight="bold">MISSING</text>
+                                <!-- Bloodstain on paper -->
+                                <ellipse cx="340" cy="170" rx="25" ry="18" fill="#3a0000" opacity="0.5"/>
+                                <ellipse cx="330" cy="165" rx="8" ry="6" fill="#3a0000" opacity="0.4"/>
+                            </svg>
+                            <span class="card-category-badge cat-archive">歴史記録</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">デリー・デイリー・ニュース 1958年: 「子供の失踪が27年周期であることを誰も気づいていなかった」</h3>
+                            <p class="card-excerpt">新聞記事のデータベース化プロジェクトにより、デリー市の失踪事件が統計的に27年の周期を持つことが初めて明らかになった。1904年、1931年、1958年、1985年、2016年...</p>
+                            <div class="card-footer-meta">
+                                <span class="card-date">アーカイブ: 1958年</span>
+                                <button class="card-read-btn" data-card="4">記事を読む</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- SIDEBAR WIDGETS -->
+                <aside class="sidebar">
+                    <div class="sidebar-widget">
+                        <h4 class="widget-title">⚠ 警告レベル</h4>
+                        <div class="threat-meter">
+                            <div class="threat-bar" id="threat-bar">
+                                <div class="threat-fill" id="threat-fill" style="width: 34%"></div>
+                            </div>
+                            <span class="threat-label" id="threat-label">低 — 通常</span>
+                        </div>
+                        <p class="widget-body">現在デリー市内で確認されている不審活動のレベルを示します。27年周期の次のサイクルまで残り <strong id="days-counter">???</strong> 日。</p>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <h4 class="widget-title">最近の目撃情報</h4>
+                        <ul class="sighting-list" id="sighting-list">
+                            <li class="sighting-item">
+                                <span class="sighting-time">2時間前</span>
+                                <span class="sighting-text">排水溝付近で赤い風船を目撃 — ウィッチャム通り</span>
+                            </li>
+                            <li class="sighting-item">
+                                <span class="sighting-time">5時間前</span>
+                                <span class="sighting-text">笑い声が地下から聞こえるとの通報</span>
+                            </li>
+                            <li class="sighting-item">
+                                <span class="sighting-time">昨日</span>
+                                <span class="sighting-text">Neibolt通り付近で子供が行方不明</span>
+                            </li>
+                            <li class="sighting-item">
+                                <span class="sighting-time">2日前</span>
+                                <span class="sighting-text">下水道から「We all float down here」と聞こえたと複数証言</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-widget widget-creepy" id="widget-creepy">
+                        <h4 class="widget-title">👁 今日の目撃数</h4>
+                        <div class="big-number" id="sighting-count">0</div>
+                        <p class="widget-body small">あなたが <strong id="visit-counter">0</strong> 秒このページを閲覧している間、<strong id="sighting-count2">0</strong>件の目撃情報が報告されました。</p>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <h4 class="widget-title">関連ページ</h4>
+                        <ul class="related-links">
+                            <li><a href="#" class="related-link" data-trigger-horror="true">🗺 デリー市の地下構造マップ</a></li>
+                            <li><a href="#" class="related-link">📁 失踪者データベース(1890〜現在)</a></li>
+                            <li><a href="#" class="related-link">🔴 ライブ目撃情報マップ</a></li>
+                            <li><a href="#" class="related-link">📻 デリー警察の無線傍受記録</a></li>
+                            <li><a href="#" class="related-link" data-trigger-horror="true">💀 生存者が語る「彼」の正体</a></li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ================================================ -->
+        <!--  SECTION: CASES                                  -->
+        <!-- ================================================ -->
+        <section id="section-cases" class="page-section hidden">
+            <div class="content-container full-width">
+                <div class="page-header">
+                    <h1 class="page-title">事件記録アーカイブ</h1>
+                    <p class="page-desc">1890年以降、デリー市で記録されたすべての不審な失踪・死亡事件。データはデリー公文書館、メイン州警察、および独自調査に基づく。</p>
+                </div>
+
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-filter="all">すべて</button>
+                    <button class="filter-btn" data-filter="1958">1958年サイクル</button>
+                    <button class="filter-btn" data-filter="1985">1985年サイクル</button>
+                    <button class="filter-btn" data-filter="2016">2016年サイクル</button>
+                    <button class="filter-btn" data-filter="current">進行中</button>
+                </div>
+
+                <table class="cases-table" id="cases-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>氏名</th>
+                            <th>年齢</th>
+                            <th>失踪日</th>
+                            <th>最後の目撃場所</th>
+                            <th>状況</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cases-tbody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================================================ -->
+        <!--  SECTION: EVIDENCE                               -->
+        <!-- ================================================ -->
+        <section id="section-evidence" class="page-section hidden">
+            <div class="content-container full-width">
+                <div class="page-header">
+                    <h1 class="page-title">証拠資料 — 機密解除ファイル</h1>
+                    <p class="page-desc">情報公開請求・現地調査・証人供述を通じて収集した一次資料。</p>
+                </div>
+                <div class="evidence-grid" id="evidence-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================ -->
+        <!--  SECTION: SURVIVORS                              -->
+        <!-- ================================================ -->
+        <section id="section-survivors" class="page-section hidden">
+            <div class="content-container full-width">
+                <div class="page-header">
+                    <h1 class="page-title">生存者の証言</h1>
+                    <p class="page-desc">「彼」と遭遇し、生き延びた人々の証言。一部の証言者は現在、身を隠している。</p>
+                </div>
+                <div class="testimony-list" id="testimony-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================ -->
+        <!--  SECTION: ABOUT                                  -->
+        <!-- ================================================ -->
+        <section id="section-about" class="page-section hidden">
+            <div class="content-container narrow">
+                <div class="page-header">
+                    <h1 class="page-title">このサイトについて</h1>
+                </div>
+                <div class="about-body">
+                    <p>DERRY CHRONICLESは、メイン州デリー市で繰り返される説明不能な失踪事件を記録・分析するためのアーカイブプロジェクトです。</p>
+                    <p>運営者は2016年の「事件」を目撃した元地元住民です。身の安全のため、氏名・住所は非公開としています。</p>
+                    <p>このサイトへの掲載内容はすべて実際の調査に基づいており、フィクションではありません。</p>
+                    <blockquote class="about-quote">
+                        「デリーに住む人々は、この町が普通ではないことを知っている。<br>ただ、それを口にしないだけだ。」<br>
+                        <cite>— Mike Hanlon, デリー市立図書館司書(元)</cite>
+                    </blockquote>
+                    <div class="about-warning-box">
+                        <p>⚠ <strong>重要:</strong> このサイトを閲覧したことが「彼」に知られる可能性があります。不審なことが起きた場合は、すぐにこのページを閉じてください。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================ -->
+        <!--  ARTICLE MODAL                                   -->
+        <!-- ================================================ -->
+        <div id="article-modal" class="modal-overlay hidden">
+            <div class="modal-box">
+                <button class="modal-close" id="modal-close">✕ 閉じる</button>
+                <div id="modal-content" class="modal-content"></div>
+            </div>
+        </div>
+
+        <!-- ================================================ -->
+        <!--  SITE FOOTER                                     -->
+        <!-- ================================================ -->
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <span class="brand-name">DERRY CHRONICLES</span>
+                    <p class="footer-tagline">失踪事件アーカイブ。真実は地下にある。</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h5>ナビゲーション</h5>
+                        <a href="#section-home">ホーム</a>
+                        <a href="#section-cases">事件記録</a>
+                        <a href="#section-evidence">証拠資料</a>
+                        <a href="#section-survivors">証言</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>リソース</h5>
+                        <a href="#">失踪者データベース</a>
+                        <a href="#">メイン州公文書</a>
+                        <a href="#">連絡先</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2024 DERRY CHRONICLES — All rights reserved</span>
+                <span class="footer-creep" id="footer-creep">「彼は排水溝の中にいる」</span>
+            </div>
+        </footer>
+
+    </div><!-- /#main-site -->
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js" type="module"></script>
+</body>
+</html>
